@@ -87,6 +87,12 @@ PUBLIC_IP="$(aws ec2 describe-instances \
     --query 'Reservations[0].Instances[0].PublicIpAddress' \
     --output text)"
 
+if [ -z "$PUBLIC_IP" ] || [ "$PUBLIC_IP" = "None" ]; then
+    echo "ERROR: EC2 instance does not have a public IP address."
+    echo "Check the subnet public-IP setting and instance networking."
+    exit 1
+fi
+
 echo
 echo "=========================================="
 echo " EC2 creation completed"
