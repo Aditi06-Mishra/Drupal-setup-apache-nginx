@@ -45,6 +45,7 @@ source "$PROJECT_DIR/config/variables.sh"
             echo
             echo "Installing Nginx configuration..."
 #
+rm -f /etc/nginx/sites-enabled/default
             cp "$PROJECT_DIR/config/nginx/drupal.conf" "$NGINX_CONF_FILE"
 #
 #             # ------------------------------------------
