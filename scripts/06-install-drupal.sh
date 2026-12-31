@@ -77,4 +77,4 @@ echo "Drupal database/site installation will be completed"
 echo "through the Drupal web installer."
 echo
 echo "Open:"
-echo "http://<EC2-PUBLIC-IP>:${NGINX_PORT}/core/install.php"
+echo "Drupal login: http://<EC2-PUBLIC-IP>:${NGINX_PORT}/user/login"
