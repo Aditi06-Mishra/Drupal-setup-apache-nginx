@@ -8,7 +8,11 @@ set -e
 
 PROJECT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REGION="ap-southeast-2"
-KEY_FILE="$HOME/wordpress-cloudshell-key.pem"
+if [ -n "${SUDO_USER:-}" ] && [ "$SUDO_USER" != "root" ]; then
+    KEY_FILE="$(eval echo "~$SUDO_USER")/wordpress-cloudshell-key.pem"
+else
+    KEY_FILE="$HOME/wordpress-cloudshell-key.pem"
+fi
 SSH_USER="ubuntu"
 
 echo "=========================================="

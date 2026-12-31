@@ -41,7 +41,7 @@ fi
 echo
 echo "[2/5] Configuring security group..."
 
-for PORT in 22 80 8084; do
+for PORT in 22 80 8084 8085; do
     aws ec2 authorize-security-group-ingress \
         --region "$REGION" \
         --group-id "$SG_ID" \
